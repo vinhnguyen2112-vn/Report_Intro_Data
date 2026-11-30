@@ -15,7 +15,7 @@ parts:
             title: "Implementation Process"
           - file: milestone1/data_statistics
             title: "Data Statistics and Analysis"
-          - file: milestone1/references_statistics
+          - file: milestone1/references_crawler_statistics
             title: "References Crawling: Statistics and Analysis"
           - file: milestone1/performance
             title: "Performance Benchmarking"
