@@ -2,6 +2,10 @@ title: "arXiv Project"
 author: "Group 7"
 logo: ""  # đường dẫn logo nếu có
 
+only_build_toc_files: true
+exclude_patterns:
+  - ".venv/**"
+
 execute:
   execute_notebooks: auto          # Tự động chạy notebook khi build
   timeout: 600                     # Timeout cho mỗi cell (giây)
@@ -14,11 +18,8 @@ parse:
     - linkify
     - substitution
 
-bibtex_bibfiles:
-  - references.bib                 # File BibTeX cho trích dẫn
-
 repository:
-  url: https://github.com/<user>/<repo>
+  url: https://github.com/vinhnguyen2112-vn/Report_Intro_Data
   branch: main
 
 html:

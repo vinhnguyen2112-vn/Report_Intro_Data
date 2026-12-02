@@ -7,21 +7,44 @@ parts:
       - file: milestone1/index
         title: "Milestone 1 — Data Crawling"
         sections:
-          - file: milestone1/intro
-            title: "Introduction"
-          - file: milestone1/data_sources_tools
+          - file: milestone1/supporting/data_sources_tools
             title: "Data Sources and Tools"
-          - file: milestone1/entry_discovery
-            title: "Entry Discovery"
-          - file: milestone1/implementation
-            title: "Implementation Process"
-          - file: milestone1/data_statistics
-            title: "Data Statistics and Analysis"
-          - file: milestone1/references_crawler_statistics
-            title: "References Crawling: Statistics and Analysis"
-          - file: milestone1/performance
+          - file: milestone1/implementation/implementation
+            title: "Pipeline Implementation"
+            sections:
+              - file: milestone1/implementation/entry_discovery
+                title: "Entry Discovery"
+              - file: milestone1/implementation/download_fulltext
+                title: "Download Fulltext"
+              - file: milestone1/implementation/references_crawler
+                title: "Semantic Scholar Reference Crawl"
+          - file: milestone1/analysis/data_statistics
+            title: "Data Statistics"
+          - file: milestone1/analysis/performance
             title: "Performance Benchmarking"
-          - file: milestone1/discussion
-            title: "Discussion and Limitations"
-          - file: milestone1/appendix
+          - file: milestone1/analysis/discussion
+            title: "Discussion and Conclusion"
+          - file: milestone1/supporting/appendix
             title: "Appendix"
+      - file: milestone2/index
+        title: "Milestone 2 — LaTeX Parsing and Deduplication"
+        sections:
+          - file: milestone2/implementation/pipeline
+            title: "Pipeline Implementation"
+            sections:
+              - file: milestone2/implementation/structure_parsing
+                title: "Structure Parsing"
+              - file: milestone2/implementation/cleanup_normalization
+                title: "Cleanup and Normalization"
+              - file: milestone2/implementation/reference_processing
+                title: "Reference Extraction and Deduplication"
+              - file: milestone2/implementation/fulltext_deduplication
+                title: "Full-Text Deduplication"
+          - file: milestone2/analysis/data_statistics
+            title: "Data Statistics"
+          - file: milestone2/analysis/performance
+            title: "Performance Benchmarking"
+          - file: milestone2/analysis/discussion
+            title: "Validation and Discussion"
+          - file: milestone2/supporting/input_artifacts
+            title: "Input Artifacts"
