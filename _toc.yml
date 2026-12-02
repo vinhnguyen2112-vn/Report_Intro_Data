@@ -11,6 +11,8 @@ parts:
             title: "Introduction"
           - file: milestone1/data_sources_tools
             title: "Data Sources and Tools"
+          - file: milestone1/entry_discovery
+            title: "Entry Discovery"
           - file: milestone1/implementation
             title: "Implementation Process"
           - file: milestone1/data_statistics

@@ -1,0 +1,76 @@
+{
+  "milestone": 2,
+  "generated_at": "2026-12-02T06:14:49+07:00",
+  "max_papers": null,
+  "sources": {
+    "parsed_structure": {
+      "path": "Project_IntroData/parsed_structure",
+      "available": true
+    },
+    "papers": {
+      "path": "Project_IntroData/papers",
+      "available": true
+    }
+  },
+  "relative_source_paths_start_at": "workspace_root",
+  "summary": {
+    "papers_total": 20000,
+    "papers_with_refs": 18793,
+    "papers_without_refs": 1207,
+    "versions_total": 28300,
+    "versions_recovered_from_papers_bib": 18610,
+    "versions_recovered_from_papers_bbl": 2396,
+    "versions_without_refs": 1760,
+    "bib_entries_seen": 4150171,
+    "bib_entries_skipped_uncited": 3254168,
+    "references_before_dedup": 1207773,
+    "references_after_dedup": 854489,
+    "references_removed_by_dedup": 353284,
+    "papers_with_refs_pct": 93.97,
+    "papers_without_refs_pct": 6.04,
+    "references_after_dedup_pct": 70.75,
+    "references_removed_by_dedup_pct": 29.25,
+    "papers_with_dedup_issues": 3055,
+    "dedup_issue_counts": {
+      "BIBTEX_KEY_CASE_COLLISION": 54,
+      "CITE_KEY_CONFLICT_ACROSS_VERSIONS": 9070,
+      "CITE_KEY_CONFLICT_IN_VERSION": 271,
+      "IDENTIFIER_REPEATED_AFTER_DEDUP": 215,
+      "MERGED_METADATA_CONFLICT": 13579
+    },
+    "papers_with_field_or_source_issues": 9643,
+    "field_or_source_issue_counts": {
+      "missing_title": 104392,
+      "missing_year": 84870,
+      "missing_authors": 74630,
+      "missing_booktitle": 10130,
+      "NO_REFERENCES_IN_ALL_SOURCES": 1760,
+      "title_contains_quote_boundaries": 866,
+      "title_looks_like_authors": 282,
+      "title_in_authors": 256,
+      "unfinished_latex_title": 72,
+      "invalid_journal": 29,
+      "SOURCE_ERROR": 17,
+      "year_in_pages": 1,
+      "invalid_booktitle": 1
+    },
+    "reference_issue_counts": {
+      "NO_REFERENCES_IN_ALL_SOURCES": 1760
+    },
+    "bbl_conversion_issue_counts": {
+      "BBL_NO_REFERENCES": 7
+    },
+    "papers_without_refs_by_group": {
+      "empty_merged_tex": 1146,
+      "manual_references": 11,
+      "unclassified": 50
+    }
+  },
+  "percentage_denominators": {
+    "papers_with_refs_pct": "papers_total",
+    "papers_without_refs_pct": "papers_total",
+    "references_after_dedup_pct": "references_before_dedup",
+    "references_removed_by_dedup_pct": "references_before_dedup"
+  },
+  "deduplication_scope": "within each citing paper, across its versions"
+}

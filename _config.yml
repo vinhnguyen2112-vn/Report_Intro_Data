@@ -1,5 +1,5 @@
 title: "arXiv Project"
-author: "Vinh Nguyen"
+author: "Group 7"
 logo: ""  # đường dẫn logo nếu có
 
 execute:
@@ -27,4 +27,5 @@ html:
 
 sphinx:
   extra_extensions:
-    - sphinx_proof               # Nếu cần
+    - sphinx_proof     
+    - sphinxcontrib.mermaid

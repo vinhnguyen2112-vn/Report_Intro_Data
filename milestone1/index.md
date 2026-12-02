@@ -33,5 +33,5 @@ To facilitate efficient evaluation and grading, the table below maps each requir
 * **[Implementation Process](./implementation.md):** Show the step-by-step scraping workflow, including version discovery, source download, and reference extraction.
 * **[Data Statistics & Analysis](./data_statistics.ipynb):** Contains the corpus statistics, including the number of papers, version distribution, the overall success rate, average paper size, and citation counts.
 * **[Performance Benchmarking](./performance.ipynb):** Execution benchmarks evaluating runtime efficiency and memory footprint.
-* **[Discussion & Limitations](./discussion.md):** Analysis of challenges encountered, API rate limits, and mitigation strategies.
+* **[Discussion & Limitations](./discussion.ipynb):** Analysis of challenges encountered, API rate limits, and mitigation strategies.
 * **[Appendix](./appendix.md):** Data schemas (`papers`, `references`), measurement methods, and configuration .
