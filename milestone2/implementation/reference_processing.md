@@ -23,7 +23,7 @@ The pipeline extracts references (`src/reference_pipeline/main.py`) from these s
 
 The pipeline extracts references from three sources in order: `merged.tex`, `.bib` and `.bbl` files. If the first source contain valid entries, the pipeline accpets them and does not attemt to check the remaining sources. If the first source yields no valid entries, it moves to the next source. This approach is makes extraction faster and helps track where the references were found. But some references may be missing if the first source is incomplete. 
 
-For large `.bib` files, the loader can reduce processing time by extracting only entries that are cited in the TeX. For an explicit `\notice{*}`, the current code allows all entries when the files total at most 512 KiB and contain at most 500 entries. If either limit is exceeded, the pipeline processes only explicitly cited references and records a warning. This helps reduce processing time but may cause some references to be missed.
+For large `.bib` files, the loader can reduce processing time by extracting only entries that are cited in the TeX. For an explicit `\nocite{*}`, the current code allows all entries when the files total at most 512 KiB and contain at most 500 entries. If either limit is exceeded, the pipeline processes only explicitly cited references and records a warning. This helps reduce processing time but may cause some references to be missed.
 
 `reference_parser.py` reads named fields directly where the source provides them. For formatted entries, it uses evidence such as balanced braces, quote boundaries, `\newblock` markers and publication details to locate fields. `reference_normalizer.py` prepares normalized DOI, arXiv ID and title values for comparison. For entries whose field boundaries remain uncertain, the parser can preserve the source text in a note while leaving metadata fields empty.
 
@@ -52,8 +52,14 @@ For paper `2511.11729`, the output maps `sglang` to `NEURIPS2024_724be447` for t
 
 Paper `2601.18191` also illustrates why identifiers matter. `Gundlach:1999cu` and `Gundlach:2002sx` have the same title in the bibliography, but refer to different publications and carry different arXiv IDs. Both entries remain in the output.
 
-## 4. Challenges and how they wrere addressed
+## 4. Challenges and how they were addressed
 
-| Challenge| Case | Handling |
+| Challenge | Case | Handling |
 | --- | --- | --- |
-| Difficulty seperating authors and titles| Some references contain author names, titles, and publication details in a single line. For example, `Frolov:1999fv` in paper `2601.18191` includes author initials and a quoted title.|  The parser uses quotation marks and publication patterns to separate authors and titles while preserving the arXiv ID `gr-qc/9908046`.|
+| Difficulty separating authors and titles | Some references contain author names, titles, and publication details in a single line. For example, `Frolov:1999fv` in paper `2601.18191` includes author initials and a quoted title. | The parser uses quotation marks and publication patterns to separate authors and titles while preserving the arXiv ID `gr-qc/9908046`. |
+| BibTeX libraries with over a million lines | Paper `2601.21684` v1 includes an `anthology.bib` file with **1,646,814 lines**. The run saw **95,950 BibTeX entries** and skipped **95,900** uncited entries. | Scan the file as a stream and use the citation keys from TeX to skip uncited entries before parsing their fields. This reduces the number of entries sent to deduplication. For `\nocite{*}`, import all entries only when the files total at most **512 KiB** and contain at most **500 entries**. Otherwise, keep explicitly cited entries and log a warning. |
+| Manual bibliographies use different layouts | Paper `2511.12137` uses empty `\bibitem{}` keys. Paper `2511.16707` uses a CSL bibliography. | Extract entries inside the bibliography blocks, generate keys for recognized entries with empty labels, and read CSL entry boundaries separately. This recovered six and 25 entries, respectively. |
+| A single `.bbl` contains several kinds of references | Paper `2511.14972` cites research papers, a film and organisational material in the same `.bbl`. | Use `\bibitem` to separate entries and `\newblock` to help identify fields. The export records *Ex machina* as a title with year 2014. Deduplication combines the two version bibliographies from 270 entries to 135. |
+| Years, volume numbers and article numbers can look similar | In paper `2609.14635`, `WZ` ends with `2021, 495: Paper No. 124770`. | Use the order and labels in the publication details to keep `2021` as the year, `495` as the volume, and `124770` as the article locator. |
+| The source leaves out the title | The `motho` entry in paper `2511.15001` contains authors and journal details but leaves out the title. | Keep the available fields, including the journal *Am. J. Phys.*, leave the title empty, and record the missing field in the quality report. |
+| Different works can share a title | Citations `Gundlach:1999cu` and `Gundlach:2002sx` in paper `2601.18191` share a title and have different arXiv IDs. | Check available identifiers ahead of the title. Keep both records when the arXiv IDs disagree. |

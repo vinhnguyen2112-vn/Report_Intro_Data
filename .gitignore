@@ -27,9 +27,6 @@ Thumbs.db
 # Jupyter Book build output
 _build/
 
-# Data folders
-data/
-
 
 # Python cache
 __pycache__/
