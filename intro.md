@@ -17,12 +17,12 @@ The notebooks use the saved data to produce tables and figures. Some plots are s
 
 ## Team Members
 
-| Full Name | Student ID 
-| :--- | :--- 
-| Nguyễn Vĩnh Nguyên | 24127470
-| Trương Phan Minh Hằng | 24127033 
-| Huỳnh Thị Yến Vy| 24127594 
-| Nguyễn Trần Trọng Nhân | 24127092 
+| Full Name | 
+| :--- | 
+| Nguyễn Vĩnh Nguyên |
+| Trương Phan Minh Hằng |
+| Huỳnh Thị Yến Vy| 
+| Nguyễn Trần Trọng Nhân |
 
 ## Repository Links
 
