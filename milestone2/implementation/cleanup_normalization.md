@@ -1,6 +1,4 @@
-# Cleaning & Normalize 
-
-> **Note:** This report is based on the data snapshot from **27/11/2026**. Additional files were checked only to clarify the examples.
+# Cleaning & Normalize  
 
 ## 1. Goals and scope
 - Remove parts outside the main content: comments, layout commands, and header/footer information.
