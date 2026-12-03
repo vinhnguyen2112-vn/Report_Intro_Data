@@ -12,4 +12,4 @@ Take the same version used in Structure Parsing. Show a short excerpt before cle
 - `cleaned_structure/<paper>/vN/cleaned_nodes.json`.
 - `m2_logs/cleanup_errors.jsonl` and any saved cleanup summary for the same run.
 
-Explain how an empty input, a parsing failure and a cleanup failure affect the downstream tables. [Structure Parsing](structure_parsing.md)
+Explain how an empty input, a parsing failure and a cleanup failure affect the downstream tables. [Structure Parsing](structure_parsing.ipynb)
