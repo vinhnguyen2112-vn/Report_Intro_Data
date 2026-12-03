@@ -24,9 +24,9 @@ Place the files for the same crawl under `data/milestone1/` before building or r
 | `references/` | `reference_crawl.json` and optional `crawl_log.jsonl` |
 | `benchmark/` | `m1_benchmark.json` |
 
-The Git repository ignores `data/`. Supply these files separately in a new checkout or CI build. The reference chapter uses aggregate statistics when the batch checkpoint log is unavailable.
+The Git repository ignores `data/`. These files are needed to rerun the Milestone 1 notebooks locally. The reference chapter uses aggregate statistics when the batch checkpoint log is unavailable.
 
-After changing the inputs, rerun the analysis notebooks so their saved outputs reflect the new data before rebuilding the book. The build uses the saved artifacts and does not run the M1 crawler.
+After changing the inputs, rerun the Milestone 1 notebooks locally and save their tables and figures in the notebooks. GitHub Pages renders the saved outputs from a clean checkout.
 
 ## Milestone 2
 
