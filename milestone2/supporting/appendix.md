@@ -51,7 +51,8 @@ One publication job can contain several versions. A reference coverage rate uses
 | 3 December | [Parser log](../../data/milestone2/parse/parse_errors.jsonl) and [cleanup log](../../data/milestone2/cleanup_error/cleanup_errors.jsonl) | Version-level parsing and cleanup diagnostics. |
 | 3 December | [Reference-stage log](../../data/milestone2/references/dedup_ref_errors.jsonl) and [full-text stage log](../../data/milestone2/dedup_fulltext/dedup_fulltext_errors.jsonl) | Citation-key conflicts, the timed-out publication, and the recorded full-text diagnostics. |
 | 3 December | [3 December deduplication summary](../../data/milestone2/dedup_fulltext/dedup_summary.json) | Parser outcomes, full-text node and leaf reductions, hierarchy links, and version coverage. |
-| 2 December | [2 December BibTeX field counts](../../data/milestone2/references/bibtex_field_coverage_2026-12-02.json) | Field coverage across 856,873 exported bibliography entries. |
+| 3 December | [Paper IDs with zero references](../../data/milestone2/references/no_reference_paper_ids.json) | 1,165 citing papers that yielded zero entries across their checked versions. |
+| 3 December | [Reference field diagnostics](../../data/milestone2/references/reference_field_errors.json) | 140,258 diagnostic records, including 138,603 field checks, 1,638 zero-reference version outcomes and 17 source errors. |
 
 A historical standalone reference export generated on **2 December at 19:26 UTC+7** lists **855,980** entries, and its JSONL row count agrees. An earlier checkpointed integrated summary lists **855,981** after deduplication. Both record 1,209,312 raw entries. The one-entry difference between those historical summaries remains open.
 
