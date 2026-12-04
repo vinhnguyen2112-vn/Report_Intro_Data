@@ -17,9 +17,7 @@ parts:
               - file: milestone1/implementation/entry_discovery
                 title: "Entry Discovery"
               - file: milestone1/implementation/downloader
-                title: "Downloader"
-              - file: milestone1/implementation/download_fulltext
-                title: "Download Fulltext"
+                title: "Download Full-Text"
               - file: milestone1/implementation/references_crawler
                 title: "Semantic Scholar Reference Crawl"
           - file: milestone1/analysis/data_statistics
@@ -51,6 +49,6 @@ parts:
           - file: milestone2/analysis/performance
             title: "Performance Benchmarking"
           - file: milestone2/analysis/discussion
-            title: "Validation and Discussion"
+            title: "Discussion and Conclusion"
           - file: milestone2/supporting/appendix
             title: "Appendix"

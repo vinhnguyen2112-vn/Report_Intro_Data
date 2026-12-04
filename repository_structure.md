@@ -76,6 +76,8 @@ For arXiv paper `2511.11709`, start with the M1 source folder `data/milestone1/p
 
 ## 4. Data used in this report
 
-`Report_Intro_Data` is the report repository. Its `data/` folder contains selected evidence used by the book, such as saved run summaries. In the supplied source snapshot, `elements.jsonl` and `hierarchy.jsonl` are about **2.4 GB** and **1.5 GB**, respectively. For the report, use a run summary or a small sample tied to a paper ID and version when illustrating these exports. Paths quoted elsewhere in the book may reflect the layout used by the run being discussed.
+The `data/` folder in `Report_Intro_Data` holds the run summaries, benchmarks, and logs used in the report. The full exports stay in the project data workspace. In the **3 December M2 run**, `elements.jsonl` occupied **2.36 GiB** and `hierarchy.jsonl` occupied **1.50 GiB**. The first file stores shared content, and the second records how that content is arranged in each paper version. [M2 benchmark](data/milestone2/benchmark/m2_benchmark.json)
+
+The examples give a paper ID and version so readers can trace the source and its output. File paths for earlier runs follow the directory layout in use at the time.
 
 [Project_IntroData source repository](https://github.com/bamibosua/Project_IntroData)

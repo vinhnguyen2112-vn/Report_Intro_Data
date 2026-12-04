@@ -10,9 +10,9 @@ The dataset we are building is a large-scale, structured, and standardized datas
 
 ## How the numbers in this book are produced
  
-The Milestone 1 crawler records run summaries and benchmark data in the source repository. The report uses copies of those artifacts under `data/milestone1/`.
+The numbers in this book are produced by the code in the `src` folder. The code is organized into three main stages, corresponding to the three milestones of the project. Each stage has its own set of scripts and notebooks that perform specific tasks, such as crawling arXiv data, parsing LaTeX files, and matching citations.
 
-The notebooks use the saved data to produce tables and figures. Hover over a chart for exact values. Use its toolbar to zoom, pan, or reset the view. Jupyter Book can reuse saved notebook outputs. After updating the data, rerun the relevant notebooks and build the report. The build does not send crawl requests.
+When we compile the `src` folder, the output of the code is the numbers and statistics that are presented in this book. 
 
 
 ## Team Members
@@ -36,5 +36,5 @@ The notebooks use the saved data to produce tables and figures. Hover over a cha
 | Milestone | Description | Status | Key Deliverables |
 | :--- | :--- | :--- | :--- |
 | **Milestone 1** | arXiv Data Crawling & Reference Extraction | Completed | LaTeX source extraction, version tracking, Semantic Scholar reference harvesting. |
-| **Milestone 2** | Structural Parsing & Corpus Standardization | In Progress | Parsing TeX files into structured tables, metadata cleaning. |
-| **Milestone 3** | Citation Matching & Final Dataset Release | Upcoming | Citation network analysis, downstream ML tasks, Hugging Face dataset publication. |
+| **Milestone 2** | Structural Parsing & Corpus Standardization | Completed | Parsing TeX files into structured tables, metadata cleaning. |
+| **Milestone 3** | Citation Matching & Final Dataset Release | Completed | Citation network analysis, downstream ML tasks, Hugging Face dataset publication. |

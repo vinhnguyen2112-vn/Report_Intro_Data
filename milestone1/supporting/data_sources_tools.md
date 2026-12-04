@@ -14,11 +14,11 @@ Milestone 1 starts with **20,000 assigned arXiv IDs**, organised into four range
 
 ## 2.1. arXiv metadata and revision dates
 
-Entry discovery sends batches òf known  IDs the `id_list` parameter of the arXiv API at `https://export.arxiv.org/api/query`. The API returns Atom XML. The crawler reads the initial submission date from the paper entry and queries the exact version IDs for revision dates from `v2` onwards. It saves paper-level metadata in `metadata.json` and prepares `papers_index.json` to pass paper IDs and version IDs to the next steps. [arXiv API User's Manual](https://info.arxiv.org/help/api/user-manual.html)
+Entry discovery sends batches of known  IDs the `id_list` parameter of the arXiv API at `https://export.arxiv.org/api/query`. The API returns Atom XML. The crawler reads the initial submission date from the paper entry and queries the exact version IDs for revision dates from `v2` onwards. It saves paper-level metadata in `metadata.json` and prepares `papers_index.json` to pass paper IDs and version IDs to the next steps. [arXiv API User's Manual](https://info.arxiv.org/help/api/user-manual.html)
 
 ## 2.2. arXiv source documents
 
-The dowloader requests each version from `https://export.arxiv.org/src/<version_id>` and can use `e-print` on retries. It inspects the returned file or archive and saves usable `.tex` and `.bib` files. It also keeps a usable `.bbl` when the archive contains TeX and has neither a retained `.bib` nor an active inline `\bibitem`. PDF-only responses and HTTP 404 outcomes are tracked separately.  [Download Fulltext](../implementation/download_fulltext.md) · [arXiv programmatic access](https://info.arxiv.org/help/bulk_data.html)
+The dowloader requests each version from `https://export.arxiv.org/src/<version_id>` and can use `e-print` on retries. It inspects the returned file or archive and saves usable `.tex` and `.bib` files. It also keeps a usable `.bbl` when the archive contains TeX and has neither a retained `.bib` nor an active inline `\bibitem`. PDF-only responses and HTTP 404 outcomes are tracked separately.  [Download Fulltext](../implementation/downloader.ipynb) · [arXiv programmatic access](https://info.arxiv.org/help/bulk_data.html)
 
 ## 2.3. Semantic Scholar reference metadata
 
