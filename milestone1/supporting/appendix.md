@@ -21,7 +21,7 @@ The module assignments are documented in the [Implementation notebook](../implem
 | Trương Phan Minh Hằng | `2609.12834` | `2609.17833` | 5,000 |
 | **Total** | | | **20,000** |
 
-Each range includes both endpoints. The discovery export contains 20,000 base arXiv IDs and 28,300 version IDs. The download summary records 28,300 versions. [Data Statistics](../analysis/data_statistics.ipynb)
+Each range includes both endpoints. The 29 November discovery export contains 20,000 base arXiv IDs and 28,300 version IDs. The 3 December download summary records 28,451 versions across the same 20,000 paper IDs. [Data Statistics](../analysis/data_statistics.ipynb)
 
 ## C. Corpus layout and data fields
 
@@ -73,7 +73,7 @@ data/
 | --- | --- |
 | [Entry Discovery summary](../../data/milestone1/entry_discovery/smart_summary.json) | Assigned IDs, completed papers, and revision-date collection. |
 | [Download summary](../../data/milestone1/downloader/download_summary.json) | Aggregate download outcomes and storage metrics. |
-| [Reference crawl report](../../data/milestone1/references/reference_crawl.json) | Lookup coverage, counts of saved references, request statistics, and crawl warnings. |
+| [Reference crawl report](../../data/milestone1/references/references_crawl.json) | Lookup coverage, counts of saved references, request statistics, and crawl warnings. |
 | [M1 benchmark report](../../data/milestone1/benchmark/m1_benchmark.json) | Pipeline wall time, memory samples, and disk measurements. |
 
 ## F. Reference documentation

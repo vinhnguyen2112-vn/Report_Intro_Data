@@ -15,13 +15,13 @@ Open `_build/html/index.html` to view the result.
 
 ## Milestone 1 inputs
 
-Place the files for the same crawl under `data/milestone1/` before building or rerunning the notebooks.
+Place the run files under `data/milestone1/` before building or rerunning the notebooks. The attached Entry Discovery export is the 29 November metadata snapshot; the downloader, reference crawler and integrated benchmark files are from the 3 December run.
 
 | Directory | Files |
 | --- | --- |
 | `entry_discovery/` | `discovered_papers_with_revised_dates.json`, `smart_summary.json` |
-| `downloader/` | `download_summary.json` |
-| `references/` | `reference_crawl.json` and optional `crawl_log.jsonl` |
+| `downloader/` | `download_summary.json`, `download_status.json` |
+| `references/` | `references_crawl.json` and optional `crawl_log.jsonl` |
 | `benchmark/` | `m1_benchmark.json` |
 
 The Git repository ignores `data/`. These files are needed to rerun the Milestone 1 notebooks locally. The reference chapter uses aggregate statistics when the batch checkpoint log is unavailable.

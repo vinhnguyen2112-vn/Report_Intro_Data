@@ -6,12 +6,12 @@ Download Fulltext collects arXiv source packages by paper version and keeps the 
 
 | Artifact | Role |
 | --- | --- |
-| `data/input/papers_index.json` | Maps each base arXiv ID to version labels such as `v1` and `v2`. It is the input for a standalone downloader run. |
-| `data/output/papers/<paper-folder>/vN/` | Entry Discovery prepares these directories. The downloader writes retained source files into the corresponding version directory. |
-| `data/output/papers_download_meta/download_status.json` | Paper status and the status, source type, file counts, retained paths and byte counts for each version. |
-| `data/output/papers_download_meta/download_summary.json` | Aggregate counts for papers, versions, retained files and storage, along with run timing. |
+| `data/input/milestone1/papers_index.json` | Maps each base arXiv ID to version labels such as `v1` and `v2`. It is the input for a standalone downloader run. |
+| `data/milestone1/papers/<paper-folder>/vN/` | Entry Discovery prepares these directories. The downloader writes retained source files into the corresponding version directory. |
+| `data/milestone1/meta/download/download_status.json` | Paper status and the status, source type, file counts, retained paths and byte counts for each version. |
+| `data/milestone1/meta/download/download_summary.json` | Aggregate counts for papers, versions, retained files and storage, along with run timing. |
 
-In the integrated run, `src/run_m1.py` sends papers to the downloader as Entry Discovery publishes their version lists and prepares their folders. See [Entry Discovery](entry_discovery.ipynb) for the handoff.
+In the integrated run, `src/run_m1.py` sends papers to the downloader as Entry Discovery publishes their version lists and prepares their folders. See [Entry Discovery](entry_discovery.md) for the handoff.
 
 ## 2. Download and extraction
 
@@ -28,7 +28,7 @@ In the integrated run, `src/run_m1.py` sends papers to the downloader as Entry D
 | `no_tex_source` | Every expected version has a handled outcome and none retained usable TeX or BibTeX. PDF-only and HTTP 404 can contribute to this outcome. |
 | `error` | At least one expected version is missing or its result is an error. |
 
-The November 29 summary records **20,000 processed papers and 28,300 versions**. It reports **18,862 papers with usable TeX or BibTeX**, **1,138 papers without usable source**, and **zero failed papers**. There were **124,296 retained files**, including 100,658 TeX, 21,050 BibTeX and 2,588 compiled bibliography files. [Download summary](../../data/milestone1/downloader/download_summary.json) · [Data Statistics and figures](../analysis/data_statistics.ipynb)
+The 3 December summary records **20,000 processed papers and 28,451 versions**. It reports **18,864 papers with usable TeX or BibTeX**, **1,136 papers without usable source**, and **zero failed papers**. There were **125,005 retained files**, including 101,256 TeX, 21,146 BibTeX and 2,603 compiled bibliography files. [Download summary](../../data/milestone1/downloader/download_summary.json) · [Data Statistics and figures](../analysis/data_statistics.ipynb)
 
 ## 4. Run Download Fulltext by itself
 
@@ -41,14 +41,14 @@ python -m src.downloader
 
 Use `python -m src.downloader --help` to see options for the index path, output directory and workers. The integrated entry point is documented in [Pipeline Implementation](implementation.ipynb).
 
-## 5. Evidence still needed
+## 5. Evidence for the detailed audit
 
-The implementation is documented from the source code. The saved `download_summary.json` supports the aggregate results above. The report copy named `download_status .json` fails JSON parsing, so the per-version outcomes and retained paths cannot yet be checked against it.
+The implementation is documented from the source code. The saved `download_summary.json` supports the aggregate results above. The supplied [`download_status.json`](../../data/milestone1/downloader/download_status.json) contains the detailed paper and version records for this run.
 
 | Priority | What to send | What it supports |
 | --- | --- | --- |
-| Required for the detailed audit | The original, valid `data/output/papers_download_meta/download_status.json` from the **November 29 M1 run**, or a verified export of its complete paper and version records. | Reconcile 20,000 papers and 28,300 versions with the summary. Trace specific PDF-only or HTTP 404 results and confirm the files kept for individual versions. |
+| Available for the detailed audit | The valid `data/milestone1/meta/download/download_status.json` from the **3 December M1 run**. | The 20,000 papers and 28,451 versions reconcile with the summary. Trace specific PDF-only or HTTP 404 results and confirm the files kept for individual versions. |
 | Helpful for a worked example | One small paper-version example showing the input archive file list and the files actually retained. Include its arXiv ID and version. | Show which files the filter kept and, if applicable, why the downloader retained a `.bbl`. |
 | Optional timing evidence | The original downloader terminal log or request-timing export, if it was captured. | Explain how much time went to fetching, retries or extraction. The saved summary gives total wall time. |
 
-Place the valid status export under `Report_Intro_Data/data/milestone1/downloader/` as `download_status.json`. If the original run file is unavailable, record the date and scope of any replacement run so its detailed records can be compared with its own summary.
+The report stores the verified status export under `Report_Intro_Data/data/milestone1/downloader/` as `download_status.json`. Its detailed records were compared with the summary from the same run.
