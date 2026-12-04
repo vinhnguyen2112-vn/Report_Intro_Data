@@ -17,8 +17,8 @@ parts:
               - file: milestone1/implementation/entry_discovery
                 title: "Entry Discovery"
               - file: milestone1/implementation/downloader
-                title: "Download Fulltext"
-              - file : milestone1/implementation/download_fulltext
+                title: "Downloader"
+              - file: milestone1/implementation/download_fulltext
                 title: "Download Fulltext"
               - file: milestone1/implementation/references_crawler
                 title: "Semantic Scholar Reference Crawl"
@@ -33,6 +33,8 @@ parts:
       - file: milestone2/index
         title: "Milestone 2 — LaTeX Parsing and Deduplication"
         sections:
+          - file: milestone2/supporting/data_sources_tools
+            title: "Data Sources and Tools"
           - file: milestone2/implementation/pipeline
             title: "Pipeline Implementation"
             sections:
@@ -42,7 +44,7 @@ parts:
                 title: "Cleanup and Normalization"
               - file: milestone2/implementation/reference_processing
                 title: "Reference Extraction and Deduplication"
-              - file: milestone2/implementation/fulltext_deduplication
+              - file: milestone2/implementation/dedup_fullText
                 title: "Full-Text Deduplication"
           - file: milestone2/analysis/data_statistics
             title: "Data Statistics"
@@ -50,5 +52,5 @@ parts:
             title: "Performance Benchmarking"
           - file: milestone2/analysis/discussion
             title: "Validation and Discussion"
-          - file: milestone2/supporting/input_artifacts
-            title: "Input Artifacts"
+          - file: milestone2/supporting/appendix
+            title: "Appendix"

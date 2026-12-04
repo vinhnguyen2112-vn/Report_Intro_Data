@@ -1,0 +1,15 @@
+{
+  "run_started_at_utc": "2026-12-02T14:19:45.386135+00:00",
+  "reference_export_generated_at": "2026-12-02T17:21:33+00:00",
+  "source": "m2-output-2026-12-3/reference_output/bibtex.jsonl",
+  "source_sha256": "047efa6358f1b2f00f10b9d6e62a1e1a59d9448f6bfa86d30c6c3c0fe3c40751",
+  "source_bytes": 308615965,
+  "rows": 856873,
+  "nonempty_fields": {
+    "title": 782107,
+    "authors": 805785,
+    "year": 797271,
+    "doi": 333839,
+    "title_authors_year": 758581
+  }
+}
