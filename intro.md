@@ -12,7 +12,7 @@ The dataset we are building is a large-scale, structured, and standardized datas
  
 The Milestone 1 crawler records run summaries and benchmark data in the source repository. The report uses copies of those artifacts under `data/milestone1/`.
 
-The notebooks use the saved data to produce tables and figures. Some plots are static and others are interactive. Jupyter Book can reuse saved notebook outputs. After updating the data, rerun the relevant notebooks and build the report. The build does not send crawl requests.
+The notebooks use the saved data to produce tables and figures. Hover over a chart for exact values. Use its toolbar to zoom, pan, or reset the view. Jupyter Book can reuse saved notebook outputs. After updating the data, rerun the relevant notebooks and build the report. The build does not send crawl requests.
 
 
 ## Team Members

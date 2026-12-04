@@ -23,7 +23,7 @@ The final units are sentence, block_formula, and figure. A table is a figure wit
 
 
 
-```mermaid
+```{mermaid}
 flowchart TD
     A["Input: merged.tex and outline.json"] --> B["Check input, read declarations, and get body segments"]
     B --> C["Identify content types based on context"]

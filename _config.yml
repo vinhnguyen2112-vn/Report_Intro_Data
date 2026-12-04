@@ -36,3 +36,5 @@ sphinx:
   extra_extensions:
     - sphinx_proof     
     - sphinxcontrib.mermaid
+  config:
+    mermaid_d3_zoom: true
