@@ -18,6 +18,8 @@ parts:
                 title: "Entry Discovery"
               - file: milestone1/implementation/downloader
                 title: "Download Fulltext"
+              - file : milestone1/implementation/download_fulltext
+                title: "Download Fulltext"
               - file: milestone1/implementation/references_crawler
                 title: "Semantic Scholar Reference Crawl"
           - file: milestone1/analysis/data_statistics
