@@ -10,6 +10,12 @@ execute:
   execute_notebooks: auto          # Tự động chạy notebook khi build
   timeout: 600                     # Timeout cho mỗi cell (giây)
   allow_errors: false
+  # Render saved outputs for M1 notebooks that read the local crawl data.
+  exclude_patterns:
+    - milestone1/implementation/references_crawler.ipynb
+    - milestone1/analysis/data_statistics.ipynb
+    - milestone1/analysis/discussion.ipynb
+    - milestone1/analysis/performance.ipynb
 
 parse:
   myst_enable_extensions:
@@ -30,3 +36,5 @@ sphinx:
   extra_extensions:
     - sphinx_proof     
     - sphinxcontrib.mermaid
+  config:
+    mermaid_d3_zoom: true

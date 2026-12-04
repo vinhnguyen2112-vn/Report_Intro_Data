@@ -29,46 +29,52 @@ Each paper folder uses a hyphen in place of the dot in its arXiv ID. The metadat
 
 ```text
 data/
-  input/
+  input/milestone1/
     papers_index.json
-  output/
+  milestone1/
     discovery/
       discovered_papers_with_revised_dates.json
     papers/
-      2511-11709/
+      2511-12027/
         metadata.json
         references.json
         v1/
-          <retained source files>
-    papers_download_meta/
-      download_status.json
-      download_summary.json
-    papers_references_meta/
-      crawl_log.jsonl
-      references_run_<run-id>.json
-    benchmark/
-      m1_benchmark_<run-id>.json
+          <retained TeX and bibliography files>
+    meta/
+      download/
+        download_status.json
+        download_summary.json
+      references/
+        crawl_log.jsonl
+        references_run_<run-id>.json
+      benchmarks/
+        m1_benchmark_<run-id>.json
 ```
 
 | Artifact | Record key | Contents |
 | --- | --- | --- |
-| `papers_index.json` | Base arXiv ID | Version labels used by the download and reference modules. |
-| `metadata.json` | Base arXiv ID | Title, authors, abstract, dates, and discovered versions. |
-| Version directory | Base arXiv ID and version label | Retained TeX, BibTeX, and compiled bibliography files. |
-| `references.json` | Base arXiv ID | Outgoing reference list from Semantic Scholar, linked to the paper's versions. |
-| `download_status.json` | Base arXiv ID and version label | Download outcome, source type, file counts, and byte totals. |
+| `papers_index.json` | Paper | Maps a base arXiv ID to the version IDs that the download and reference stages use. |
+| `metadata.json` | Paper | Title, authors, abstract, submission and revision dates, and version list from arXiv. |
+| `v1/`, `v2/`, etc. | Version | Source files retained for that version. File names depend on the original archive. |
+| `references.json` | Citing paper | One outgoing reference list from Semantic Scholar, with the version IDs recorded in `applies_to_versions`. |
+| `download_status.json` | Paper and version | Download outcome, source type, retained file counts, and byte totals. |
+| `download_summary.json` | Run | Aggregated download outcomes and storage figures. |
+
 
 ## D. Counting rules
 
-- **Source availability.** A successful version has at least one usable TeX or BibTeX file. A paper with only a usable BibTeX source can therefore count as having source.
-- **Reference coverage.** Paper outcomes use one lookup per base arXiv ID. Reference-entry coverage uses each saved reference item as the unit.
-- **Storage.** Source-file savings compare retained bytes with the downloader's pre-filter size. The benchmark samples disk use for `data/` and sums the observed paper folders for the final corpus size.
+- **Source availability.** A version can count as successful if it retains usable TeX or BibTeX. For example, a version with a usable `.bib` and no `.tex` can still qualify. The downloader records source type separately to distinguish PDF-only responses from cases such as HTTP 404.
+- **Reference coverage.** Count lookup outcomes by citing paper. Count references and arXiv ID coverage by the individual entries in `references.json`.
+- **Storage.** The downloader tracks downloaded bytes, uncompressed bytes, and retained bytes. Report the denominator when quoting a storage-saving percentage. The benchmark separately records sampled resource use and final dataset size. [Data Statistics](../analysis/data_statistics.ipynb) · [Performance Benchmarking](../analysis/performance.ipynb)
 
-See [Data Statistics](../analysis/data_statistics.ipynb) for current counts and [Discussion and Conclusion](../analysis/discussion.ipynb) for exceptions.
+## E. Evidence files in the report repository
 
-## E. Measurement files
-
-The report keeps copies of the discovery, download, reference, and benchmark artifacts under `data/milestone1/`. The integrated pipeline is launched from the source repository. [Pipeline Implementation](../implementation/implementation.ipynb) and [Performance Benchmarking](../analysis/performance.ipynb)
+| Evidence | What it supports |
+| --- | --- |
+| [Entry Discovery summary](../../data/milestone1/entry_discovery/smart_summary.json) | Assigned IDs, completed papers, and revision-date collection. |
+| [Download summary](../../data/milestone1/downloader/download_summary.json) | Aggregate download outcomes and storage metrics. |
+| [Reference crawl report](../../data/milestone1/references/reference_crawl.json) | Lookup coverage, counts of saved references, request statistics, and crawl warnings. |
+| [M1 benchmark report](../../data/milestone1/benchmark/m1_benchmark.json) | Pipeline wall time, memory samples, and disk measurements. |
 
 ## F. Reference documentation
 

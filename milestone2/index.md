@@ -6,7 +6,7 @@ This is the outline for the report. The implementation pages identify what to ex
 
 | Page | What to cover |
 | --- | --- |
-| [Pipeline Implementation](implementation/pipeline.md) | Run command, stage order, worker scheduling and checkpoints. |
+| [Pipeline Implementation](implementation/pipeline.ipynb) | Stage order, cleanup and reference steps, data handoffs, and run checks. |
 | [Structure Parsing](implementation/structure_parsing.md) | Main TeX file, included files, merged source, section outline and parser diagnostics. |
 | [Cleanup and Normalization](implementation/cleanup_normalization.md) | How parsed structure becomes cleaned nodes for full-text deduplication. |
 | [Reference Extraction and Deduplication](implementation/reference_processing.md) | Bibliography sources, duplicate rules, citation keys and quality checks. |

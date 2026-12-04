@@ -1,0 +1,74 @@
+{
+  "scope": "references_module",
+  "started_at": "2026-11-29T07:58:05+00:00",
+  "finished_at": "2026-11-29T08:41:50+00:00",
+  "input_path": "/content/Project_IntroData/data/input/papers_index.json",
+  "output_path": "/content/Project_IntroData/data/output/papers",
+  "config": {
+    "cycle_sec": 1,
+    "wait_429_sec": 5,
+    "timeout_sec": 120,
+    "ram_sample_interval_sec": 0.5,
+    "batch_size": 200,
+    "truncation_min_refs": 500,
+    "max_other_retries": 3,
+    "max_429_retries": 8
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "papers": {
+    "selected": 20000,
+    "attempted": 20000,
+    "newly_completed": 20000,
+    "ok": 18190,
+    "empty_refs": 1739,
+    "not_in_s2": 11,
+    "count_mismatch": 60,
+    "errors": 0,
+    "saved": 20000,
+    "completed": 19940,
+    "pending": 0
+  },
+  "selected_versions": 28300,
+  "references": {
+    "total": 706963,
+    "with_arxiv_id": 344306
+  },
+  "requests": {
+    "requests": 388,
+    "request_sec": 790.9391388960039,
+    "bytes": 512602988,
+    "retries_429": 227,
+    "sleep_429_sec": 1655.0380987889985,
+    "retries_other": 0,
+    "backoff_sec": 0.0,
+    "wait_sec": 15.966134804998092
+  },
+  "batches_started": 100,
+  "batch_splits": 0,
+  "time": {
+    "total_wall_sec": 2625.53,
+    "avg_wall_sec_per_attempted_publication": 0.131,
+    "note": "includes crawl/waits; excludes final telemetry write; not CPU time"
+  },
+  "memory": {
+    "scope": "current_process_rss",
+    "sampled_peak_rss_mb": 1548.05,
+    "sample_mean_rss_mb": 1106.22,
+    "n_samples": 5241,
+    "sample_interval_sec": 0.5,
+    "status": "ok",
+    "error": null
+  },
+  "disk": {
+    "selected_output_bytes_before": 0,
+    "selected_output_bytes_after": 495503038,
+    "committed_reference_payload_bytes": 495503038,
+    "net_reference_output_change_bytes": 495503038,
+    "peak_disk_bytes": null,
+    "peak_disk_reason": "not_sampled"
+  },
+  "errors": [],
+  "warnings": []
+}

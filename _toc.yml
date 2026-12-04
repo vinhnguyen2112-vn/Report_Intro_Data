@@ -4,6 +4,8 @@ root: intro
 parts:
   - caption: "arXiv Project"
     chapters:
+      - file: repository_structure
+        title: "Repository Structure"
       - file: milestone1/index
         title: "Milestone 1 — Data Crawling"
         sections:
