@@ -42,17 +42,18 @@ A paper's reference folder contains its `references.bib` and `cite_map.json`. Th
 
 One publication job can contain several versions. A reference coverage rate uses papers with reported bibliography outcomes. A reference reduction rate uses the number of parsed entries before deduplication. A full-text reduction rate uses the before-deduplication node count for the group shown. [Data Statistics](../analysis/data_statistics.ipynb)
 
-## C. Evidence files in the report
+## C. Evidence for the reported results
 
 | Run | Evidence | What it supports |
 | --- | --- | --- |
 | 3 December, 23:07 UTC+7 | [M2 benchmark](../../data/milestone2/benchmark/m2_benchmark.json) | 20,000 observed jobs, stage timings, memory, and output sizes. |
-| 3 December | [Reference processing summary](../../data/milestone2/references/reference_processing_summary.json) | Reference outcomes for 19,999 papers and 28,449 versions, including 857,972 retained entries. |
+| 3 December | [3 December reference statistics](../../data/milestone2/references/reference_statistics.json) and [per-paper reference summary](../../data/milestone2/references/reference_processing_summary.json) | Reference outcomes for 19,999 papers and 28,449 versions, with 857,972 retained entries. |
 | 3 December | [Parser log](../../data/milestone2/parse/parse_errors.jsonl) and [cleanup log](../../data/milestone2/cleanup_error/cleanup_errors.jsonl) | Version-level parsing and cleanup diagnostics. |
 | 3 December | [Reference-stage log](../../data/milestone2/references/dedup_ref_errors.jsonl) and [full-text stage log](../../data/milestone2/dedup_fulltext/dedup_fulltext_errors.jsonl) | Citation-key conflicts, the timed-out publication, and the recorded full-text diagnostics. |
-| 2 December, 21:19 UTC+7 | [Archived full-text summary](../../data/milestone2/dedup_fulltext/dedup_summary_2026-12-02.json), [table audit](../../data/milestone2/dedup_fulltext/dedup_table_audit_2026-12-02.json) and [BibTeX field counts](../../data/milestone2/references/bibtex_field_coverage_2026-12-02.json) | Parser status totals, full-text row reconciliation and field coverage across 856,873 exported entries. |
+| 3 December | [3 December deduplication summary](../../data/milestone2/dedup_fulltext/dedup_summary.json) | Parser outcomes, full-text node and leaf reductions, hierarchy links, and version coverage. |
+| 2 December | [2 December BibTeX field counts](../../data/milestone2/references/bibtex_field_coverage_2026-12-02.json) | Field coverage across 856,873 exported bibliography entries. |
 
-A historical standalone reference export generated on **2 December at 19:26 UTC+7** lists **855,980** entries, and its JSONL row count agrees. An earlier checkpointed integrated summary lists **855,981** after deduplication. Both record 1,209,312 raw entries. The one-entry difference between the historical summaries remains open. The later 2 December archive and 3 December run are the sources listed in the table above.
+A historical standalone reference export generated on **2 December at 19:26 UTC+7** lists **855,980** entries, and its JSONL row count agrees. An earlier checkpointed integrated summary lists **855,981** after deduplication. Both record 1,209,312 raw entries. The one-entry difference between those historical summaries remains open.
 
 ## D. Reproducing a result
 
